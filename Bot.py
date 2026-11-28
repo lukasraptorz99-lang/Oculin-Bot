@@ -119,6 +119,8 @@ ATMOSPHERIC_MESSAGES = [
     "¡Recuerde: un Oculin feliz es un hogar seguro a prueba de explosiones planetarias!",
     "¡La mascota oficial del extinto planeta Oculus directo tu consola!",
     "¡No alimente a su Oculin con productos no autorizados o la garantía universal quedará anulada!"
+    "¡Tener un oculin hace las weas mas fáciles!"
+    "¡Weaaahhh! (¡invadan guatemala!)"
 ]
 
 def clamp(val: int) -> int:
