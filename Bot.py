@@ -669,7 +669,8 @@ class LoreSelectDropdown(discord.ui.Select):
         options = [
             discord.SelectOption(label="Lükaa", description="El origen del terror ocular y gerente en Sinteks.", emoji="👁️"),
             discord.SelectOption(label="Sr. Diamante", description="Diamante bugueado de la 1.9 y jefe de Sinteks.", emoji="💎"),
-            discord.SelectOption(label="Willy", description="De la realeza británica a despertador en Chile.", emoji="📉")
+            discord.SelectOption(label="Willy", description="De la realeza británica a despertador en Chile.", emoji="📉"),
+            discord.SelectOption(label="Piberubik", description="Accidente con SCP-914 en Fine y un cubo RS3M.", emoji="🧩")
         ]
         super().__init__(placeholder="Elige un personaje para consultar su expediente...", min_values=1, max_values=1, options=options)
 
@@ -700,6 +701,18 @@ class LoreSelectDropdown(discord.ui.Select):
                 description="**Historia:** Nació en el Reino Unido en el seno de una familia real. Tras una crisis económica se mudó a Alemania y, al cabo de 3 años, emigró a Chile en busca de oportunidades. Consiguió empleo en Sinteks como 'despertador humano'. Lamentablemente, tras la disolución de Sinteks, Willy se convirtió en un fracasado que apenas sobrevive para comer.",
                 color=0x95a5a6
             )
+        elif seleccion == "Piberubik":
+            embed = discord.Embed(
+                title="🧩 Expediente: Piberubik",
+                description=(
+                    "**Historia:** Nació en un lugar remoto en el Sitio 19 ubicado en ████████ 23/██/██ "
+                    "siendo un accidente con el SCP-914 \"La máquina de engranajes\" en \"Fine\" "
+                    "y con un cubo de RS3M de la marca Moyu, obteniendo una resistencia increíble "
+                    "pero a un costo irreversible, provocando que no sea un humano común y corriente, "
+                    "pero expandiendo su conocimiento no descubierto."
+                ),
+                color=0x2B2D42
+            )
             
         embed.set_footer(text="Sinteks Labs / Archivos Confidenciales de Oculus")
         await interaction.response.send_message(embed=embed, ephemeral=False)
@@ -712,6 +725,7 @@ async def lore(interaction: discord.Interaction):
         color=0x7289da
     )
     await interaction.response.send_message(embed=embed, view=LoreSelectView())
+
 
 # ---------------- SERVIDOR WEB PARA RENDER ----------------
 async def handle(request):
